@@ -115,9 +115,9 @@ def detect():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--host", default="127.0.0.1",
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"),
                         help="Use 0.0.0.0 to allow other devices on your network")
-    parser.add_argument("--port", type=int, default=5000)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "5000")))
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--imgsz", type=int, default=640,
                         help="Inference size. Use the size you trained with (e.g. 640 or 960)")

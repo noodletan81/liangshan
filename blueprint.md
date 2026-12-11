@@ -37,3 +37,16 @@ The project consists of two main files:
 *   `upload-test.html`: This file provides the user interface for the application. It includes input fields for the required credentials, a file selector, and a button to initiate the upload. It also contains the client-side JavaScript to handle user interactions and display the selected filename.
 
 *   `trimble-connect-upload.js`: This file contains the core logic for interacting with the Trimble Connect API. It exports a single function, `uploadFile`, which orchestrates the entire upload process, including folder creation and the final file upload.
+
+## 4. Fire/Smoke Detection Service
+
+The `FireSmokeWaterDetection` directory contains a Flask web app that serves a camera
+interface and runs a YOLO fire/smoke detection model. It exposes `/health` and `/detect`
+endpoints and includes its trained weights and web assets.
+
+### Current change: Render deployment
+
+The root `render.yaml` configures this directory as a Render web service. The app binds
+to `0.0.0.0` and uses Render's `PORT`; its browser interface selects the deployed origin
+for API requests. The Render Blueprint defaults to the free instance plan, which may not
+have enough memory for PyTorch inference.

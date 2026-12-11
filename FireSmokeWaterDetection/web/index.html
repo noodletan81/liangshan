@@ -122,10 +122,15 @@ const grab = document.createElement('canvas'), gctx = grab.getContext('2d');
 let stream = null, running = false, lastAlarm = 0, audioCtx = null;
 
 // ---- server address ----
-// Served by Flask (port 5000)  -> same origin.  Hosted elsewhere (e.g. Visual Studio) -> Flask on :5000.
+// Use this server when deployed; use localhost:5000 for local development.
 const params = new URLSearchParams(location.search);
+const isLocalHost = !location.hostname ||
+  ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
 $('api').value = params.get('api') ||
-  (location.port === '5000' ? location.origin : 'http://localhost:5000');
+  (location.port === '5000' ||
+   !isLocalHost
+    ? location.origin
+    : 'http://localhost:5000');
 const apiUrl = path => $('api').value.trim().replace(/\/+$/, '') + path;
 
 function checkServer() {

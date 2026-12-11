@@ -16,6 +16,18 @@ set the "Server" box on the page to http://localhost:5000 (or open the page with
 (Options: --port 8000, --conf 0.3, --host 0.0.0.0 for other devices on your LAN.
  Phones/other PCs need HTTPS to use the camera; localhost works without it.)
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in `../render.yaml`. In Render, create a
+new Blueprint Instance from this repository and deploy the `fire-smoke-water-detection`
+web service. It installs dependencies from this directory, loads `best.pt`, and listens
+on Render's assigned port. The app page automatically uses its deployed URL for the
+detection API; HTTPS also allows camera access.
+
+The Blueprint uses Render's free plan by default. PyTorch and YOLO inference can exceed
+the free instance's memory limit; if deployment exits with an out-of-memory error, use a
+higher-memory instance plan.
+
 ## B) Batch test on files
     python test_model.py
 Results go to `output/images/` and `output/videos/`.
