@@ -46,7 +46,8 @@ endpoints and includes its trained weights and web assets.
 
 ### Current change: Render deployment
 
-The root `render.yaml` configures this directory as a Render web service. The app binds
-to `0.0.0.0` and uses Render's `PORT`; its browser interface selects the deployed origin
-for API requests. The Render Blueprint defaults to the free instance plan, which may not
-have enough memory for PyTorch inference.
+The root `render.yaml` configures this directory as a Render web service. Gunicorn loads
+the model in one worker, binds to `0.0.0.0`, and uses Render's `PORT`; its browser
+interface selects the deployed origin for API requests. Local `python app.py` continues
+to use Flask's development server. The Render Blueprint defaults to the free instance
+plan, which may not have enough memory for PyTorch inference.

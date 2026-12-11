@@ -5,5 +5,5 @@ services:
     plan: free
     rootDir: FireSmokeWaterDetection
     buildCommand: pip install -r requirements.txt
-    startCommand: python app.py --host 0.0.0.0 --no-browser
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 'app:create_app()'
     healthCheckPath: /health

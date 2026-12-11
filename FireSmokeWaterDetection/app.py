@@ -45,6 +45,12 @@ def load_model(path=MODEL_PATH):
     return m
 
 
+def create_app():
+    global model
+    model = load_model()
+    return app
+
+
 @app.after_request
 def add_cors(resp):
     """Allow the page to be hosted elsewhere (e.g. Visual Studio / IIS Express)."""
